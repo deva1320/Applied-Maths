@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import os
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+import uvicorn
 
 from app.api.routes import compression, health, results
 from app.core.config import settings
@@ -49,6 +51,15 @@ def create_app() -> FastAPI:
             content={"code": exc.code, "message": exc.message, "detail": exc.message},
         )
 
+    @app.get("/", tags=["health"])
+    async def root_status() -> dict[str, str]:
+        return {
+            "service": settings.app_name,
+            "version": settings.app_version,
+            "status": "ok",
+            "health": "/api/health",
+        }
+
     app.include_router(health.router, prefix="/api")
     app.include_router(compression.router, prefix="/api")
     app.include_router(results.router, prefix="/api")
@@ -56,4 +67,10 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
+if __name__ == "__main__":
+    bind_host = os.environ.get("HOST", "0.0.0.0")
+    bind_port = int(os.environ.get("PORT", settings.port))
+    uvicorn.run("app.main:app", host=bind_host, port=bind_port)
 

@@ -53,6 +53,18 @@ def _make_sample_jpeg_bytes(width: int = 48, height: int = 48) -> bytes:
 
 
 class TestHealthEndpoint:
+    def test_root_ok(self, client: TestClient) -> None:
+        resp = client.get("/")
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "ok"
+
+    def test_cors_origin_list_strips_trailing_slash(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(settings, "cors_origins", "https://app.example.com/ , http://localhost:5173/")
+        assert settings.cors_origin_list == [
+            "https://app.example.com",
+            "http://localhost:5173",
+        ]
+
     def test_health_ok(self, client: TestClient) -> None:
         resp = client.get("/api/health")
         assert resp.status_code == 200

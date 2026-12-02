@@ -101,6 +101,22 @@ npm run dev
 
 ---
 
+## Production Deployment
+
+A `render.yaml` blueprint (for Render) and `backend/Procfile` (for Railway / Render / Heroku) are included:
+
+1. **Backend Web Service (`backend/`):**
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT` (or `python -m app.main`)
+   - **Health Check Path:** `/api/health` (root `/` also returns `200 OK`)
+   - **Environment Variable:** `CORS_ORIGINS=https://<your-frontend-domain>` (comma-separated, no trailing slash required)
+2. **Frontend Static Site (`frontend/` — Vercel / Netlify / Render Static):**
+   - **Build Command:** `npm ci && npm run build`
+   - **Publish / Output Directory:** `dist`
+   - **Environment Variable:** `VITE_API_BASE_URL=https://<your-backend-domain>` (no trailing slash)
+
+---
+
 ## Using the Primary PPT Sample & Arbitrary Images
 
 1. **Primary Capstone Sample:** On startup, the application automatically loads `ppt-primary-butterfly.jpg` (`370 × 264` JPEG — the original Red Admiral butterfly from the PowerPoint presentation). Click **Run Compression** or **Run Experiment** directly, or click **Use Primary Sample** anytime to return to it.

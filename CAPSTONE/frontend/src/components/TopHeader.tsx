@@ -70,7 +70,7 @@ export function TopHeader({
                     ? "Python FastAPI backend connected"
                     : healthStatus === "checking"
                     ? "Checking backend connection..."
-                    : "Backend offline on port 8000"}
+                    : "Backend service offline"}
                 </span>
               </div>
               {health && (

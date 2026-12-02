@@ -85,7 +85,7 @@ export function DashboardPage({
       {healthStatus === "offline" && (
         <StatusBanner
           variant="error"
-          message="The Python FastAPI backend is offline on port 8000. Start Uvicorn to process images."
+          message="The Python FastAPI backend is unreachable. Verify VITE_API_BASE_URL or ensure the backend service is running."
         />
       )}
 
